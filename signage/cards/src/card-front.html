@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>card-front</title>
+<style>
+@font-face { font-family: 'Jaapokki'; src: url('../../../assets/font/jaapokki-regular.woff') format('woff'); }
+@font-face { font-family: 'Roboto'; font-weight: 300; src: url('../../../assets/font/roboto/Roboto-Light.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto'; font-weight: 400; src: url('../../../assets/font/roboto/Roboto-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto'; font-weight: 500; src: url('../../../assets/font/roboto/Roboto-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto'; font-weight: 700; src: url('../../../assets/font/roboto/Roboto-Bold.woff2') format('woff2'); }
+:root { --ink:#0e0e10; --ink2:#3c3d44; --bg:#f6f5f1; --line:#e2e0d9; --muted:#6d6f78; --accent:#ff4d2e; --dmuted:#a3a4ad; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: 88.9mm 50.8mm; margin: 0; }
+html, body { width: 88.9mm; height: 50.8mm; overflow: hidden; }
+body { font-family: 'Roboto', Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.card { position: relative; width: 88.9mm; height: 50.8mm; overflow: hidden; }
+.display { font-family: 'Jaapokki', Arial, sans-serif; font-weight: 400; text-transform: uppercase; line-height: .95; letter-spacing: .02em; }
+.qr { background: #fff; display: block; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.row { display: flex; gap: 1.6mm; align-items: baseline; }
+.row i { font-style: normal; color: var(--accent); width: 2.6mm; flex: none; font-size: 5.6pt; text-align: center; }
+</style></head>
+<body>
+<div class="card" style="background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(to right, rgba(255,255,255,.045) .15mm, transparent .15mm),linear-gradient(to bottom, rgba(255,255,255,.045) .15mm, transparent .15mm);background-size:4mm 4mm;"></div>
+  <div style="position:absolute;right:-9mm;bottom:-11mm;width:28mm;height:28mm;border-radius:50%;border:4.5mm solid rgba(255,77,46,.16);"></div>
+  <div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;">
+    <div style="height:12mm;color:#fff;"><svg viewBox="0 0 207 172" fill="currentColor" xmlns="http://www.w3.org/2000/svg" style="display:block;height:100%;width:auto;"><path d="m18.73 125.67c-7.78-7.82-11.66-19.03-11.66-33.62v-56.88h18.72v56.16c0 19.78 8.54 29.66 25.63 29.66c16.99 0 25.49-9.89 25.49-29.66v-56.16h18.43v56.88c0 14.59-3.87 25.8-11.59 33.62c-7.73 7.83-18.55 11.74-32.47 11.74c-13.92 0-24.77-3.91-32.54-11.74z"/><path d="m140.62 130.71c-8.21-4.46-14.64-10.63-19.29-18.5c-4.66-7.87-6.98-16.75-6.98-26.64c0-9.89 2.35-18.77 7.06-26.64c4.7-7.87 11.16-14.04 19.37-18.51c8.21-4.46 17.4-6.7 27.58-6.7c8.26 0 15.79 1.44 22.61 4.32c6.82 2.88 12.58 7.06 17.28 12.53l-12.1 11.38c-7.3-7.87-16.27-11.81-26.93-11.81c-6.91 0-13.1 1.51-18.58 4.54c-5.47 3.02-9.74 7.22-12.81 12.6c-3.07 5.38-4.61 11.47-4.61 18.29c0 6.82 1.54 12.91 4.61 18.29c3.07 5.38 7.34 9.58 12.81 12.6c5.47 3.02 11.66 4.54 18.58 4.54c10.66 0 19.63-3.98 26.93-11.95l12.1 11.52c-4.71 5.47-10.49 9.65-17.35 12.53c-6.86 2.88-14.42 4.32-22.68 4.32c-10.18 0-19.37-2.23-27.58-6.7z"/><path d="m205.87 0.61v13.11h-205.2v-13.11h205.2z"/><path d="m205.87 158.61v13.11h-205.2v-13.11h205.2z"/></svg></div>
+    <div class="display" style="font-size:11pt;margin-top:3mm;letter-spacing:.06em;">Unify Coding</div>
+    <div style="width:7mm;height:.6mm;background:var(--accent);margin-top:2.2mm;"></div>
+    <div style="font-size:5.4pt;font-weight:500;letter-spacing:.22em;text-transform:uppercase;margin-top:2.2mm;color:#e8e7e3;">Web · Apps · Design · Academy</div>
+  </div>
+</div>
+</body></html>

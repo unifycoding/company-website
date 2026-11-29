@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>flyer-a5-front</title>
+<style>
+@font-face { font-family: 'Jaapokki'; src: url('../../../assets/font/jaapokki-regular.woff') format('woff'); }
+@font-face { font-family: 'Roboto'; font-weight: 300; src: url('../../../assets/font/roboto/Roboto-Light.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto'; font-weight: 400; src: url('../../../assets/font/roboto/Roboto-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto'; font-weight: 500; src: url('../../../assets/font/roboto/Roboto-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto'; font-weight: 700; src: url('../../../assets/font/roboto/Roboto-Bold.woff2') format('woff2'); }
+:root { --ink:#0e0e10; --ink2:#3c3d44; --bg:#f6f5f1; --line:#e2e0d9; --muted:#6d6f78; --accent:#ff4d2e; --deep:#b5361f; --peach:#ffe3d8; --peach2:#ffc6b3; --dmuted:#a3a4ad; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+@page { size: 148mm 210mm; margin: 0; }
+html, body { width: 148mm; height: 210mm; overflow: hidden; }
+body { font-family: 'Roboto', Arial, sans-serif; color: var(--ink); font-size: 8.5pt; line-height: 1.4; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 148mm; height: 210mm; overflow: hidden; display: flex; flex-direction: column; }
+.display { font-family: 'Jaapokki', Arial, sans-serif; font-weight: 400; text-transform: uppercase; line-height: .95; letter-spacing: .01em; }
+.accent { color: var(--accent); }
+.eyebrow { display: inline-flex; align-items: center; gap: 2mm; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: 6.5pt; color: var(--deep); }
+.eyebrow::before { content: ''; width: 7mm; height: .5mm; background: var(--accent); }
+.grid-bg { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(14,14,16,.05) .2mm, transparent .2mm), linear-gradient(to bottom, rgba(14,14,16,.05) .2mm, transparent .2mm); background-size: 6mm 6mm; }
+.qr { background: #fff; display: block; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.tick { list-style: none; }
+.tick li { display: flex; gap: 1.6mm; padding: 1.1mm 0; border-bottom: .2mm solid var(--line); }
+.tick li::before { content: '✔'; color: var(--accent); font-weight: 700; flex: none; }
+.chip { display: inline-block; border-radius: 99mm; padding: .9mm 2.6mm; font-weight: 700; font-size: 7pt; }
+</style></head>
+<body>
+<div class="page" style="background:var(--bg);padding:8mm 8mm 6mm;">
+  <div class="grid-bg"></div>
+  <div style="position:absolute;right:-22mm;top:16mm;width:62mm;height:62mm;border-radius:50%;border:9mm solid rgba(255,77,46,.08);"></div>
+  <div style="position:relative;display:flex;justify-content:space-between;align-items:center;">
+    <img src="../../../assets/images/logo.svg" alt="Unify Coding" style="height:5.4mm;width:auto;">
+    <span class="chip" style="background:var(--ink);color:#fff;">Ambala</span>
+  </div>
+
+  <div class="eyebrow" style="margin-top:6mm;position:relative;">Unify Academy</div>
+  <div class="display" style="font-size:31pt;margin-top:2.4mm;position:relative;">Industrial<br><span class="accent">training</span></div>
+  <div style="font-size:9pt;color:var(--ink2);margin-top:2.6mm;line-height:1.45;position:relative;max-width:118mm;">
+    <b style="color:var(--ink);">For graduates and final-year students who are serious about a developer job.</b>
+    Learn in person from a working developer with 11+ years of experience.
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:1.6mm;margin-top:3mm;position:relative;">
+    <span class="chip" style="background:var(--accent);color:#fff;">Only 4 students per batch</span>
+    <span class="chip" style="background:#fff;border:.3mm solid var(--ink);">Interview before you enrol</span>
+    <span class="chip" style="background:#fff;border:.3mm solid var(--ink);">Certificate</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin-top:4mm;position:relative;flex:1;min-height:0;"><div style="background:#fff;border:.35mm solid var(--ink);border-radius:4mm;padding:4mm 3.6mm 3.4mm;display:flex;flex-direction:column;">
+  <div class="display" style="font-size:21pt;">6 weeks</div>
+  <div style="font-weight:700;font-size:9.5pt;margin-top:1.6mm;" class="accent">Summer & winter training</div>
+  <div style="font-size:7.6pt;color:var(--ink2);margin-top:1.2mm;line-height:1.4;">For the 4–6 week training your college asks for, or a fast start after graduation.</div>
+  <ul class="tick" style="font-size:7.8pt;margin-top:2.4mm;"><li style="">One track: PHP &amp; Laravel, JavaScript &amp; Node.js, or Python</li><li style="">Git, GitHub and SQL the way teams use them</li><li style="">Build and deploy one real project</li><li style="">Code reviews on every step</li><li style="">Certificate on completion</li></ul>
+  <div style="font-size:7pt;color:var(--ink2);margin-top:2.4mm;">🕒 Monday to Friday · 1½ hours a day</div>
+  <div style="margin-top:auto;padding-top:2.4mm;">
+    <span class="display" style="font-size:18pt;">₹16,999</span>
+    <div style="font-size:7pt;color:var(--ink2);margin-top:.8mm;">incl. GST</div>
+  </div>
+</div><div style="background:var(--ink);color:#f3f2ee;border-radius:4mm;padding:4mm 3.6mm 3.4mm;display:flex;flex-direction:column;">
+  <div class="display" style="font-size:21pt;">6 months</div>
+  <div style="font-weight:700;font-size:9.5pt;margin-top:1.6mm;" class="accent">Job-ready industrial training</div>
+  <div style="font-size:7.6pt;color:var(--dmuted);margin-top:1.2mm;line-height:1.4;">For final-semester training, or graduates who want a developer job.</div>
+  <ul class="tick" style="font-size:7.8pt;margin-top:2.4mm;"><li style="border-color:#2c2c33;">Full stack: Laravel API, React, Node.js</li><li style="border-color:#2c2c33;">A supervised project lab every day, after (or before) class</li><li style="border-color:#2c2c33;">Three real projects and a team capstone</li><li style="border-color:#2c2c33;">Resume, GitHub profile and interview practice</li><li style="border-color:#2c2c33;">Certificate stating 520 hours</li></ul>
+  <div style="font-size:7pt;color:var(--dmuted);margin-top:2.4mm;">🕒 Monday to Friday · 4 hours a day (class + lab)</div>
+  <div style="margin-top:auto;padding-top:2.4mm;">
+    <span class="display" style="font-size:18pt;">₹54,999</span>
+    <div style="font-size:7pt;color:var(--dmuted);margin-top:.8mm;">incl. GST · pay in 3 instalments</div>
+  </div>
+</div></div>
+
+  <div style="margin-top:3.4mm;background:var(--peach);border:.3mm solid var(--peach2);border-radius:3.4mm;padding:2.6mm 3.4mm;display:flex;align-items:center;gap:3mm;position:relative;">
+    <div class="display" style="font-size:15pt;color:var(--accent);">Free</div>
+    <div style="font-size:7.5pt;line-height:1.4;"><b>First session free · Every Saturday, 11:00 AM.</b> See a real class and ask anything before you decide. Book on WhatsApp <b>+91 90343 27894</b></div>
+  </div>
+
+  <div style="margin-top:3mm;display:flex;gap:3.4mm;align-items:center;position:relative;">
+    <div class="qr" style="width:20mm;height:20mm;padding:1mm;border-radius:1.6mm;border:.3mm solid var(--line);flex:none;"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="400" height="400" viewBox="0 0 400 400"><rect x="0" y="0" width="400" height="400" fill="#fefefe"/><g transform="scale(16)"><g transform="translate(0,0)"><path fill-rule="evenodd" d="M8 0L8 4L9 4L9 5L8 5L8 7L9 7L9 8L10 8L10 7L11 7L11 5L12 5L12 8L11 8L11 11L10 11L10 13L9 13L9 12L8 12L8 10L10 10L10 9L7 9L7 8L4 8L4 9L3 9L3 11L0 11L0 14L1 14L1 13L2 13L2 16L0 16L0 17L3 17L3 16L6 16L6 17L8 17L8 18L9 18L9 19L8 19L8 21L10 21L10 22L9 22L9 23L8 23L8 25L9 25L9 23L10 23L10 22L11 22L11 24L10 24L10 25L11 25L11 24L12 24L12 25L13 25L13 23L14 23L14 24L15 24L15 25L16 25L16 23L19 23L19 24L18 24L18 25L19 25L19 24L22 24L22 25L25 25L25 24L24 24L24 22L25 22L25 21L24 21L24 20L25 20L25 19L24 19L24 20L23 20L23 19L21 19L21 17L23 17L23 16L24 16L24 15L23 15L23 14L24 14L24 13L25 13L25 12L24 12L24 11L23 11L23 10L24 10L24 9L25 9L25 8L21 8L21 9L20 9L20 8L19 8L19 9L20 9L20 10L19 10L19 11L18 11L18 10L17 10L17 11L16 11L16 8L15 8L15 5L17 5L17 4L16 4L16 2L17 2L17 0L14 0L14 1L16 1L16 2L15 2L15 3L13 3L13 4L14 4L14 5L12 5L12 3L11 3L11 5L10 5L10 4L9 4L9 3L10 3L10 2L11 2L11 1L12 1L12 0L11 0L11 1L10 1L10 0ZM9 5L9 7L10 7L10 5ZM13 6L13 9L15 9L15 8L14 8L14 6ZM16 6L16 7L17 7L17 6ZM0 8L0 9L2 9L2 8ZM4 9L4 11L3 11L3 12L4 12L4 13L3 13L3 15L5 15L5 12L7 12L7 11L5 11L5 10L7 10L7 9ZM22 9L22 10L23 10L23 9ZM20 10L20 11L19 11L19 12L20 12L20 13L17 13L17 14L16 14L16 16L19 16L19 14L20 14L20 13L21 13L21 14L23 14L23 13L21 13L21 12L22 12L22 11L21 11L21 10ZM11 11L11 13L10 13L10 15L9 15L9 14L8 14L8 15L6 15L6 16L8 16L8 17L9 17L9 18L10 18L10 17L9 17L9 16L12 16L12 15L13 15L13 17L12 17L12 18L13 18L13 17L15 17L15 18L14 18L14 19L12 19L12 20L13 20L13 21L12 21L12 23L13 23L13 22L14 22L14 21L16 21L16 22L15 22L15 23L16 23L16 22L17 22L17 21L16 21L16 17L15 17L15 16L14 16L14 15L15 15L15 11L13 11L13 13L12 13L12 11ZM17 11L17 12L18 12L18 11ZM6 13L6 14L7 14L7 13ZM11 13L11 15L12 15L12 13ZM17 14L17 15L18 15L18 14ZM21 15L21 16L22 16L22 15ZM17 17L17 20L20 20L20 17ZM18 18L18 19L19 19L19 18ZM10 19L10 20L11 20L11 19ZM14 19L14 20L15 20L15 19ZM20 21L20 22L19 22L19 23L21 23L21 22L22 22L22 23L23 23L23 22L22 22L22 21ZM0 0L0 7L7 7L7 0ZM1 1L1 6L6 6L6 1ZM2 2L2 5L5 5L5 2ZM18 0L18 7L25 7L25 0ZM19 1L19 6L24 6L24 1ZM20 2L20 5L23 5L23 2ZM0 18L0 25L7 25L7 18ZM1 19L1 24L6 24L6 19ZM2 20L2 23L5 23L5 20Z" fill="#000000"/></g></g></svg>
+</div>
+    <div style="flex:1;min-width:0;">
+      <div class="display" style="font-size:13pt;">Scan to apply</div>
+      <div style="font-weight:700;font-size:9pt;margin-top:1mm;">academy.unifycoding.com</div>
+      <div style="font-size:6.8pt;color:var(--ink2);margin-top:1mm;line-height:1.35;">📍 First Floor, 2326/7, Jogiwara, Old Town, Ambala, Haryana 134003<br>☎ +91 90343 27894 &nbsp;·&nbsp; unifycoding@gmail.com</div>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,2 @@
+# Signage is for printing only — never serve this folder (or run build.php) from the website.
+Require all denied

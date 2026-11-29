@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1e3f"/><stop offset="1" stop-color="#1f4f99"/></linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.5">
+    <path d="M0 60 Q150 10 300 55 T600 40"/><path d="M0 85 Q150 35 300 80 T600 65"/><path d="M0 110 Q150 60 300 105 T600 90"/>
+    <path d="M0 360 Q150 410 300 365 T600 380"/><path d="M0 385 Q150 435 300 390 T600 405"/><path d="M0 410 Q150 460 300 415 T600 430"/>
+  </g>
+  <g transform="translate(300 195)">
+    <rect x="-52" y="-52" width="104" height="104" rx="14" fill="#53b9ff" transform="rotate(45)"/>
+    <rect x="-30" y="-30" width="60" height="60" rx="8" fill="#0b1e3f" transform="rotate(45)"/>
+    <rect x="-12" y="-12" width="24" height="24" rx="4" fill="#ffffff" transform="rotate(45)"/>
+  </g>
+  <text x="300" y="330" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#ffffff">Capacitor</text>
+</svg>

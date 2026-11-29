@@ -1,0 +1,16 @@
+# macOS folder files
+.DS_Store
+
+# Lock files Office creates while a document is open (e.g. ~$academy-setup-budget.xlsx)
+~$*
+
+# Credentials and private notes: never commit these
+.env
+.env.*
+!.env.example
+cpanel.txt
+todo.txt
+*.txt
+
+# A backup of the classified app that contains its .env and cpanel.txt
+classified/classified.zip

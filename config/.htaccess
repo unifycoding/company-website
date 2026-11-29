@@ -1,0 +1,2 @@
+# Shared settings, read by PHP only: never served to the browser.
+Require all denied

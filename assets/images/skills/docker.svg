@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d63ed"/><stop offset="1" stop-color="#5aa9f5"/></linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.5">
+    <path d="M0 60 Q150 10 300 55 T600 40"/><path d="M0 85 Q150 35 300 80 T600 65"/><path d="M0 110 Q150 60 300 105 T600 90"/>
+    <path d="M0 360 Q150 410 300 365 T600 380"/><path d="M0 385 Q150 435 300 390 T600 405"/><path d="M0 410 Q150 460 300 415 T600 430"/>
+  </g>
+  <g fill="#ffffff" transform="translate(0 -40)">
+    <rect x="232" y="162" width="30" height="26" rx="3"/>
+    <rect x="198" y="194" width="30" height="26" rx="3"/><rect x="232" y="194" width="30" height="26" rx="3"/><rect x="266" y="194" width="30" height="26" rx="3"/>
+    <rect x="164" y="226" width="30" height="26" rx="3"/><rect x="198" y="226" width="30" height="26" rx="3"/><rect x="232" y="226" width="30" height="26" rx="3"/><rect x="266" y="226" width="30" height="26" rx="3"/><rect x="300" y="226" width="30" height="26" rx="3"/>
+    <path d="M140 258h290c12-2 22-14 26-26 10 2 18 0 24-6-6-8-16-10-26-8-2-10-8-18-16-22-8 8-10 20-6 30-6 6-12 8-20 8H140c-2 40 22 74 76 80 70 8 150-8 194-60" opacity=".95"/>
+  </g>
+  <text x="300" y="362" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="48" font-weight="700" fill="#ffffff">docker</text>
+</svg>

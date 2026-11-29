@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>2-hoarding-flex-8x4ft</title>
+<style>
+:root { --w: 960px; --h: 480px; }
+@page { size: 96in 48in; margin: 0; }
+@font-face { font-family: 'Jaapokki'; src: url('../../assets/font/jaapokki-regular.woff') format('woff'); }
+@font-face { font-family: 'Roboto'; font-weight: 300; src: url('../../assets/font/roboto/Roboto-Light.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto'; font-weight: 400; src: url('../../assets/font/roboto/Roboto-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto'; font-weight: 500; src: url('../../assets/font/roboto/Roboto-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto'; font-weight: 700; src: url('../../assets/font/roboto/Roboto-Bold.woff2') format('woff2'); }
+:root { --ink:#0e0e10; --ink2:#3c3d44; --bg:#f6f5f1; --line:#e2e0d9; --muted:#6d6f78; --accent:#ff4d2e; --peach:#ffe3d8; --peach2:#ffc6b3; --dmuted:#a3a4ad; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; }
+body { font-family: 'Roboto', Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media print { body { zoom: 9.6; } }   /* 10px layout-inch -> 96px print-inch */
+.display { font-family: 'Jaapokki', Arial, sans-serif; font-weight: 400; text-transform: uppercase; line-height: .95; letter-spacing: .01em; }
+.accent { color: var(--accent); }
+.outline { color: transparent; -webkit-text-stroke: currentColor; }
+.board { position: relative; width: var(--w); height: var(--h); overflow: hidden; }
+.grid-bg { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(14,14,16,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(14,14,16,.05) 1px, transparent 1px); }
+.eyebrow { display: inline-flex; align-items: center; gap: .6em; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.eyebrow::before { content: ''; width: 2.2em; height: .16em; background: var(--accent); }
+.qr { background: #fff; display: block; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.qr svg rect[fill="#ffffff"], .qr svg rect[fill="#fff"] { fill: #fff; }
+.chip { display: inline-block; border-radius: 999px; }
+</style></head>
+<body>
+<div class="board" style="background:var(--bg);display:grid;grid-template-rows:1fr 66px;">
+  <div class="grid-bg" style="background-size:32px 32px;"></div>
+  <div style="position:relative;display:grid;grid-template-columns:1fr 330px;gap:30px;padding:28px 36px 22px;min-height:0;">
+    <div style="display:flex;flex-direction:column;">
+      <img src="../../assets/images/logo.svg" alt="Unify Coding" style="height:34px;width:auto;align-self:flex-start;">
+      <div class="display" style="font-size:45px;margin-top:20px;white-space:nowrap;">We build websites<br>&amp; apps that <span class="accent">grow</span><br>your business</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;"><span class="chip" style="padding:5px 11px;border:1.5px solid var(--ink);font-size:12.5px;font-weight:500;">Web Development</span><span class="chip" style="padding:5px 11px;border:1.5px solid var(--ink);font-size:12.5px;font-weight:500;">Mobile Apps</span><span class="chip" style="padding:5px 11px;border:1.5px solid var(--ink);font-size:12.5px;font-weight:500;">UI/UX Design</span><span class="chip" style="padding:5px 11px;border:1.5px solid var(--ink);font-size:12.5px;font-weight:500;">eCommerce</span><span class="chip" style="padding:5px 11px;border:1.5px solid var(--ink);font-size:12.5px;font-weight:500;">Software &amp; APIs</span><span class="chip" style="padding:5px 11px;border:1.5px solid var(--ink);font-size:12.5px;font-weight:500;">QA &amp; Testing</span><span class="chip" style="padding:5px 11px;border:1.5px solid var(--ink);font-size:12.5px;font-weight:500;">DevOps &amp; Cloud</span><span class="chip" style="padding:5px 11px;border:1.5px solid var(--ink);font-size:12.5px;font-weight:500;">MVP &amp; Prototyping</span></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);margin-top:auto;border-top:2px solid var(--ink);"><div style="padding:10px 14px 0;border-left:1px solid var(--line);"><div class="display" style="font-size:26px;white-space:nowrap;">11+</div><div style="font-size:13px;color:var(--muted);margin-top:4px;">Years experience</div></div><div style="padding:10px 14px 0;border-left:1px solid var(--line);"><div class="display" style="font-size:26px;white-space:nowrap;">1 team</div><div style="font-size:13px;color:var(--muted);margin-top:4px;">Design to launch</div></div><div style="padding:10px 14px 0;border-left:1px solid var(--line);"><div class="display" style="font-size:26px;white-space:nowrap;">8</div><div style="font-size:13px;color:var(--muted);margin-top:4px;">Core services</div></div><div style="padding:10px 14px 0;border-left:1px solid var(--line);"><div class="display" style="font-size:26px;white-space:nowrap;">Global</div><div style="font-size:13px;color:var(--muted);margin-top:4px;">Clients worldwide</div></div></div>
+    </div>
+    <div style="background:var(--ink);color:#fff;border-radius:18px;padding:20px 22px 18px;display:flex;flex-direction:column;">
+      <div class="eyebrow" style="font-size:11px;color:var(--dmuted);">Unify Academy</div>
+      <div class="display" style="font-size:36px;margin-top:10px;">Learn<br>to <span class="accent">code</span></div>
+      <div style="font-size:13px;color:var(--dmuted);margin-top:8px;line-height:1.4;"><b style="color:#fff;">6-week &amp; 6-month industrial training</b> in PHP, JavaScript or Python.</div>
+      <ul style="list-style:none;margin-top:10px;font-size:13px;font-weight:500;"><li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,.14);"><span class="accent">✔</span>&nbsp; For graduates &amp; final-year students</li><li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,.14);"><span class="accent">✔</span>&nbsp; Interview first: clear basics needed</li><li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,.14);"><span class="accent">✔</span>&nbsp; Only 4 students per batch</li><li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,.14);"><span class="accent">✔</span>&nbsp; Real projects, deployed live</li></ul>
+      <div style="display:flex;gap:14px;align-items:center;margin-top:auto;padding-top:14px;">
+        <div class="qr" style="width:84px;height:84px;padding:6px;border-radius:8px;flex:none;"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="400" height="400" viewBox="0 0 400 400"><rect x="0" y="0" width="400" height="400" fill="#fefefe"/><g transform="scale(16)"><g transform="translate(0,0)"><path fill-rule="evenodd" d="M8 0L8 4L9 4L9 5L8 5L8 7L9 7L9 8L10 8L10 7L11 7L11 5L12 5L12 8L11 8L11 11L10 11L10 13L9 13L9 12L8 12L8 10L10 10L10 9L7 9L7 8L4 8L4 9L3 9L3 11L0 11L0 14L1 14L1 13L2 13L2 16L0 16L0 17L3 17L3 16L6 16L6 17L8 17L8 18L9 18L9 19L8 19L8 21L10 21L10 22L9 22L9 23L8 23L8 25L9 25L9 23L10 23L10 22L11 22L11 24L10 24L10 25L11 25L11 24L12 24L12 25L13 25L13 23L14 23L14 24L15 24L15 25L16 25L16 23L19 23L19 24L18 24L18 25L19 25L19 24L22 24L22 25L25 25L25 24L24 24L24 22L25 22L25 21L24 21L24 20L25 20L25 19L24 19L24 20L23 20L23 19L21 19L21 17L23 17L23 16L24 16L24 15L23 15L23 14L24 14L24 13L25 13L25 12L24 12L24 11L23 11L23 10L24 10L24 9L25 9L25 8L21 8L21 9L20 9L20 8L19 8L19 9L20 9L20 10L19 10L19 11L18 11L18 10L17 10L17 11L16 11L16 8L15 8L15 5L17 5L17 4L16 4L16 2L17 2L17 0L14 0L14 1L16 1L16 2L15 2L15 3L13 3L13 4L14 4L14 5L12 5L12 3L11 3L11 5L10 5L10 4L9 4L9 3L10 3L10 2L11 2L11 1L12 1L12 0L11 0L11 1L10 1L10 0ZM9 5L9 7L10 7L10 5ZM13 6L13 9L15 9L15 8L14 8L14 6ZM16 6L16 7L17 7L17 6ZM0 8L0 9L2 9L2 8ZM4 9L4 11L3 11L3 12L4 12L4 13L3 13L3 15L5 15L5 12L7 12L7 11L5 11L5 10L7 10L7 9ZM22 9L22 10L23 10L23 9ZM20 10L20 11L19 11L19 12L20 12L20 13L17 13L17 14L16 14L16 16L19 16L19 14L20 14L20 13L21 13L21 14L23 14L23 13L21 13L21 12L22 12L22 11L21 11L21 10ZM11 11L11 13L10 13L10 15L9 15L9 14L8 14L8 15L6 15L6 16L8 16L8 17L9 17L9 18L10 18L10 17L9 17L9 16L12 16L12 15L13 15L13 17L12 17L12 18L13 18L13 17L15 17L15 18L14 18L14 19L12 19L12 20L13 20L13 21L12 21L12 23L13 23L13 22L14 22L14 21L16 21L16 22L15 22L15 23L16 23L16 22L17 22L17 21L16 21L16 17L15 17L15 16L14 16L14 15L15 15L15 11L13 11L13 13L12 13L12 11ZM17 11L17 12L18 12L18 11ZM6 13L6 14L7 14L7 13ZM11 13L11 15L12 15L12 13ZM17 14L17 15L18 15L18 14ZM21 15L21 16L22 16L22 15ZM17 17L17 20L20 20L20 17ZM18 18L18 19L19 19L19 18ZM10 19L10 20L11 20L11 19ZM14 19L14 20L15 20L15 19ZM20 21L20 22L19 22L19 23L21 23L21 22L22 22L22 23L23 23L23 22L22 22L22 21ZM0 0L0 7L7 7L7 0ZM1 1L1 6L6 6L6 1ZM2 2L2 5L5 5L5 2ZM18 0L18 7L25 7L25 0ZM19 1L19 6L24 6L24 1ZM20 2L20 5L23 5L23 2ZM0 18L0 25L7 25L7 18ZM1 19L1 24L6 24L6 19ZM2 20L2 23L5 23L5 20Z" fill="#000000"/></g></g></svg>
+</div>
+        <div style="font-size:13px;line-height:1.45;"><div style="font-weight:700;font-size:16px;color:var(--accent);">Scan to apply</div>academy.unifycoding.com<br><span style="color:var(--dmuted);">Flexible batch timings</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="position:relative;background:var(--ink);color:#f3f2ee;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:16px;">
+    <div style="line-height:1.35;">📍 First Floor, 2326/7, Jogiwara, Old Town, Ambala, Haryana 134003<div style="color:#c9cad1;font-size:12.5px;font-weight:700;letter-spacing:.1em;padding-left:22px;">GSTIN: 06EFIPK5991B1ZB</div></div>
+    <div style="text-align:right;line-height:1.35;"><div style="font-size:19px;font-weight:700;">☎ +91 90343 27894</div><div style="color:var(--dmuted);font-size:14px;">unifycoding.com &nbsp;·&nbsp; unifycoding@gmail.com</div></div>
+  </div>
+</div>
+</body></html>

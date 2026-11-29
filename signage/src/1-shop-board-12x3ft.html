@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>1-shop-board-12x3ft</title>
+<style>
+:root { --w: 1440px; --h: 360px; }
+@page { size: 144in 36in; margin: 0; }
+@font-face { font-family: 'Jaapokki'; src: url('../../assets/font/jaapokki-regular.woff') format('woff'); }
+@font-face { font-family: 'Roboto'; font-weight: 300; src: url('../../assets/font/roboto/Roboto-Light.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto'; font-weight: 400; src: url('../../assets/font/roboto/Roboto-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto'; font-weight: 500; src: url('../../assets/font/roboto/Roboto-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Roboto'; font-weight: 700; src: url('../../assets/font/roboto/Roboto-Bold.woff2') format('woff2'); }
+:root { --ink:#0e0e10; --ink2:#3c3d44; --bg:#f6f5f1; --line:#e2e0d9; --muted:#6d6f78; --accent:#ff4d2e; --peach:#ffe3d8; --peach2:#ffc6b3; --dmuted:#a3a4ad; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; }
+body { font-family: 'Roboto', Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media print { body { zoom: 9.6; } }   /* 10px layout-inch -> 96px print-inch */
+.display { font-family: 'Jaapokki', Arial, sans-serif; font-weight: 400; text-transform: uppercase; line-height: .95; letter-spacing: .01em; }
+.accent { color: var(--accent); }
+.outline { color: transparent; -webkit-text-stroke: currentColor; }
+.board { position: relative; width: var(--w); height: var(--h); overflow: hidden; }
+.grid-bg { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(14,14,16,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(14,14,16,.05) 1px, transparent 1px); }
+.eyebrow { display: inline-flex; align-items: center; gap: .6em; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.eyebrow::before { content: ''; width: 2.2em; height: .16em; background: var(--accent); }
+.qr { background: #fff; display: block; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.qr svg rect[fill="#ffffff"], .qr svg rect[fill="#fff"] { fill: #fff; }
+.chip { display: inline-block; border-radius: 999px; }
+</style></head>
+<body>
+<div class="board" style="background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 470px;">
+  <div style="padding:46px 60px;display:flex;flex-direction:column;justify-content:center;gap:26px;position:relative;">
+    <div class="grid-bg" style="background-image:linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);background-size:40px 40px;"></div>
+    <img src="../../assets/images/logo-light.svg" alt="Unify Coding" style="height:112px;width:auto;align-self:flex-start;position:relative;">
+    <div style="position:relative;font-size:22px;font-weight:500;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;color:#f3f2ee;">
+      Web &amp; Mobile Apps <span class="accent">✦</span> UI/UX Design <span class="accent">✦</span> Software Development
+    </div>
+    <div style="position:relative;font-size:24px;color:var(--dmuted);letter-spacing:.02em;">☎ +91 90343 27894 &nbsp;·&nbsp; unifycoding.com &nbsp;·&nbsp; unifycoding@gmail.com</div>
+    <div style="position:relative;font-size:16px;font-weight:700;color:#b9bac2;letter-spacing:.12em;margin-top:-14px;">GSTIN: 06EFIPK5991B1ZB</div>
+  </div>
+  <div style="background:var(--accent);padding:40px 44px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;overflow:hidden;">
+    <div style="position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;border:40px solid rgba(255,255,255,.14);"></div>
+    <div style="font-size:18px;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.9);">UNIFY ACADEMY</div>
+    <div class="display" style="font-size:60px;">Learn<br>to code</div>
+    <div style="font-size:22px;font-weight:500;">PHP &nbsp;·&nbsp; JavaScript &nbsp;·&nbsp; Python</div>
+    <div style="font-size:17px;color:rgba(255,255,255,.92);line-height:1.5;">Flexible batch timings<br><b style="font-size:19px;">academy.unifycoding.com</b></div>
+  </div>
+</div>
+</body></html>
