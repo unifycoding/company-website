@@ -11,6 +11,10 @@
 cpanel.txt
 todo.txt
 *.txt
+!robots.txt
 
 # A backup of the classified app that contains its .env and cpanel.txt
 classified/classified.zip
+
+# Internal tools and the old site (invoice, USD-INR rate sheet, signage, index.html): kept on this Mac only
+/_private/

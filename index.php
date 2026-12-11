@@ -37,23 +37,23 @@ $careersMailto = careersMailto($careersEmail);
 // Public profiles — used on the team cards, the Upwork badge and the contact section.
 $profiles = $company['profiles'];
 
-// Upwork stats shown in the testimonials badge — update as the profiles change.
-$upwork = [
-    'jss'     => '100%',
-    'members' => [
-        ['name' => 'Sachin', 'url' => $profiles['upwork_sachin'], 'jobs' => 29, 'hours' => 6810, 'badge' => 'Top Rated'],
-        ['name' => 'Rahul',  'url' => $profiles['upwork_rahul'],  'jobs' => 11, 'hours' => 1224, 'badge' => ''],
-    ],
-];
+// Upwork stats (JSS, jobs and hours per member): edit config/team.php.
+$teamData = require __DIR__ . '/config/team.php';
+$upwork   = $teamData['upwork'];
+$upwork['members'] = array_filter($upwork['members'], function ($m) { return $m['homepage'] ?? true; });
+foreach ($upwork['members'] as &$member) {
+    $member['url'] = $profiles[$member['profile']];
+}
+unset($member);
 $upworkJobs  = array_sum(array_column($upwork['members'], 'jobs'));
 $upworkHours = array_sum(array_column($upwork['members'], 'hours'));
 
 // Hours worked outside Upwork: a fixed base plus a monthly amount that adds itself
 // automatically for every full month since 'since' (no manual updates needed).
 $offlineHours = [
-    'base'    => 1594,          // hours already worked outside Upwork as of 'since'
-    'monthly' => 70,            // hours added automatically each month
-    'since'   => '2026-11-30',  // date the base figure was recorded
+    'base'    => 1704,          // hours already worked outside Upwork as of 'since'
+    'monthly' => 0,            // hours added automatically each month
+    'since'   => '2026-12-31',  // date the base figure was recorded
 ];
 $monthsElapsed = 0;
 try {
@@ -100,47 +100,9 @@ $services = [
     ['MVP & Prototyping', 'settings.png', 'We build mocks and interactive prototypes using tools like Figma, Adobe XD, and Sketch — with real UI components and responsive support.'],
 ];
 
-// Reviews for Sachin — shown first in the testimonials carousel.
-$sachinTestimonials = [
-    ['Danny', 'Full Stack Developer', 5, 'Sachin is an outstanding developer. He delivered high-quality work, understood complex technical requirements quickly, and communicated clearly throughout the project.'],
-    ['Jacob', 'Content Collaboration Partnership', 5, 'Great experience working with Sachin! He did everything on time and with great attention to detail. Would definitely hire again.'],
-    ['Cheyne', 'Frontend Developer (Tailwind CSS)', 5, 'great guy, fun and easy to work with!'],
-    ['Cole', 'Full-stack Next.js Web Developer', 5, 'Sachin is a pleasure to work with! His attention to detail is incredible and his delivery times are unmatched! Thank you so much for your work!'],
-    ['Vikas Singhal, InstaWP', 'Product Manager for SaaS', 5, 'You’ve been doing a great job Sachin. You have a knack for adding creativity to any task and helping streamline tasks that help everyone on the team. You have grown a lot in your role since joining us. Thank you for all your hard work and let us know if there’s any way we can support you in your tasks.'],
-    ['Cole', 'Next.js Website Update', 5, 'As always, was a pleasure working with you. Sachin delivers on time and does extremely quality work every time. Looking forward to doing more work with you.'],
-    ['Cole', 'Front End Web Developer for Landing Page', 5, "Sachin is a very reliable developer. We are beyond happy with his ability to understand the task properly and deliver exceptionally.
-
-    When it came to revisions, Sachin was quick to implement them.
-
-    10/10 would recommend Sachin for anyone considering him.
-
-    He works VERY well with the other members of our team."],
-    ['Cole', 'Full-Stack Developer for Web & API Development', 5, "Sachin was an absolute pleasure to work with. Him and his team worked very efficiently and delivered the product in record time. I almost don't want to leave a review because I'm worried he's gonna be found by other teams and we won't be able to work with him as much lol! In all seriousness, his stuff is top notch and he has one of the best teams we have worked with on all of Upwork. We will be working more with Sachin and his team in the future, and wish him and his team all the best in their endeavors!"],
-    ['Lobby', 'React Project', 5, 'Sachin did a great job. I will, without any doubts, work with him again !'],
-    ['Johnny Gilbert', 'Audit React Code', 5, 'Sachin was great to work with. He is very diligent and intelligent and communicates quickly. I will hire him again for any full stack Dev work'],
-    ['Jan Bijster', 'Small Project with Alpine.js', 5, 'Great code, quick response, a job well done!'],
-    ['Kiran Kumar', 'Ongoing Vue3/Node.js/MongoDB Development', 5, 'Sachin and his team are very professional and deliver the work with good collaboration with us. Its has been a successful project. We will have more projects with them'],
-    ['Kiran Kumar', 'Ongoing Vue3 Development', 5, 'Great working with Sachin on a longer term Vue3 Project. Will continue to work on other projects'],
-    ['Moshe Herr', 'Gorin Systems LLC · Fullstack Laravel Developer', 5, 'great work'],
-    ['Vikas Singhal', 'ExpressTech Systems · Laravel + VueJS Developer for SaaS', 5, 'Sachin is a super talented individual. I loved working with him, he grasp of complex issues is very very quick. Would love to work with again!'],
-    ['Kiran Kumar', 'Migrate Vue 2 Project to Vue 3', 5, 'Sachin did a very good job on our Vue 2 to Vue 3 conversion. He provided various detailed solutions in cases of packages that didn\'t easily convert over. Highly recommend'],
-    ['Nathan Gwilliam', 'Gwilliam, LLC · Senior Laravel Developer', 4.7, 'Thank you for your work on this project.'],
-    ['Jan Bijster', 'Laravel 8 / Vue.js Application', 5, 'Very happy with Sachins work, he follows best practices and uses modern techniques. And that at a competitive rate and with quick response to messages.'],
-    ['Sumit', 'Yuva Technology · MongoDB & Node with PHP', 5, 'He is well experienced in technical skill, He completed the job on time'],
-    ['Nisha Bhatt', 'Aspiring Minds · Vue.js Subject Matter Expert', 5, 'Excellent work delivered by Sachin! I am glad that I got the opportunity to work with him. His communication was top-notch, he met all deadlines, and his skills were reasonably strong. At one point I asked for an additional milestone and he accepted it and finished it smoothly. He gave proper time to this project, he solved all of my doubts and provide detailed comments. I enjoyed working with Sachin and will likely have additional jobs for him in the future.'],
-    ['Sumit', 'Yuva Technology · Laravel REST APIs & Version Upgrade', 5, 'Working with Sachin was a great experience. He works fast and effectively. He follows the best practices for APIs development. Communication was clear at all times and he provided all the support needed to troubleshoot and successfully deploy the solution. Highly recommended.'],
-];
-
-// Reviews for Rahul — shown after Sachin's.
-$rahulTestimonials = [
-    ['Upwork client', 'Figma Design', 5, 'Great communication and excellent deliverables! Exactly what we were looking for. Thanks Rahul!'],
-    ['Upwork client', 'HTML/CSS Pages for an Existing Website', 5, 'Rahul did a perfect job. I will definitely work with him again !'],
-    ['Upwork client', 'UX/UI Design for a Vue3 Application', 5, 'Rahul is very professional and delivered the work with good collaboration with us. Its has been a successful project. We will have more projects with him'],
-    ['Erika Ishikawa', 'DXIA HD · Mockup to HTML UI Design', 5, 'The output was delivered on time and the quality was great. We will order other projects in the future.'],
-    ['Jan Bijster', 'Laravel/Vue Project', 4.8, 'Rahul delivered good work and everything nice in time.'],
-    ['Rabiul Islam', 'Gray Corp · Landing Page Design (Bootstrap)', 5, 'Rahul is a skilled web designer. He went above and beyond to meet our expectation. Highly recommended.'],
-    ['Docket Team', 'PSD/XD to Responsive HTML/CSS', 5, 'Rahul delivered good work on this website HTML/CSS development and I enjoyed working with him. His communication was top-notch, he met all deadlines, and his skills were reasonably strong. I delivered pixel to pixel response pages on time. I enjoyed working with Rahul and will likely have additional jobs for him in the future.'],
-];
+// Client reviews (edit config/team.php): Sachin's first in the testimonials carousel, then Rahul's.
+$sachinTestimonials = $teamData['testimonials']['sachin'];
+$rahulTestimonials  = $teamData['testimonials']['rahul'];
 
 $testimonials = array_merge($sachinTestimonials, $rahulTestimonials);
 
@@ -171,11 +133,13 @@ $skills = [
 
 $team = [
     ['Sachin', 'Full-Stack Developer', 'sachin.png', [
-        'Upwork' => $profiles['upwork_sachin'], 'GitHub' => $profiles['github'], 'Stack Overflow' => $profiles['stackoverflow'],
+        'Profile' => 'teams/sachin-kumar/', 'Upwork' => $profiles['upwork_sachin'], 'GitHub' => $profiles['github'], 'Stack Overflow' => $profiles['stackoverflow'],
     ]],
-    ['Vaibhav', 'Full-Stack Developer', 'vaibhav.png', []],
+    ['Vaibhav', 'Full-Stack Developer', 'vaibhav.png', [
+        'Profile' => 'teams/vaibhav/', 'Upwork' => $profiles['upwork_vaibhav'],
+    ]],
     ['Rahul', 'UI/UX Designer', 'rahul.png', [
-        'Upwork' => $profiles['upwork_rahul'],
+        'Profile' => 'teams/rahul-thapa/', 'Upwork' => $profiles['upwork_rahul'],
     ]],
 ];
 
@@ -241,6 +205,7 @@ function partialStar($fill, $id) {
         "name": "Unify Coding",
         "url": "https://unifycoding.com/",
         "logo": "https://unifycoding.com/assets/images/logo.svg",
+        "sameAs": ["<?php echo e($profiles['upwork_agency']); ?>", "<?php echo e($profiles['academy']); ?>"],
         "email": "<?php echo $contactEmail; ?>",
         "telephone": "<?php echo e($contactPhone); ?>",
         "address": { "@type": "PostalAddress", "addressLocality": "Ambala City", "addressCountry": "IN" }
@@ -458,6 +423,7 @@ function partialStar($fill, $id) {
                         <span><?php echo $upworkJobs; ?> jobs completed across the team<?php foreach ($upwork['members'] as $m) if ($m['badge']) echo ' · ' . e($m['name']) . ' is ' . e($m['badge']); ?> · verified client reviews</span>
                     </span>
                     <span class="upwork-ctas">
+                        <a class="upwork-cta" href="<?php echo e($profiles['upwork_agency']); ?>" target="_blank" rel="noopener">Agency profile <?php echo $arrow; ?></a>
                         <?php foreach ($upwork['members'] as $m): ?>
                             <a class="upwork-cta" href="<?php echo e($m['url']); ?>" target="_blank" rel="noopener"><?php echo e($m['name']); ?>'s reviews <?php echo $arrow; ?></a>
                         <?php endforeach; ?>
@@ -487,7 +453,7 @@ function partialStar($fill, $id) {
                     <div class="skills-grid" role="tabpanel" id="skills-<?php echo $key; ?>" aria-labelledby="skills-tab-<?php echo $key; ?>"<?php echo $first ? '' : ' hidden'; ?>>
                         <?php foreach ($items as [$name, $img]): ?>
                             <div class="skill">
-                                <img src="assets/images/skills/<?php echo $img . (is_file(__DIR__ . "/assets/images/skills/$img.jpg") ? '.jpg' : '.svg'); ?>" alt="" loading="lazy" width="600" height="450">
+                                <div class="skill-logo"><img src="assets/images/skills/<?php echo $img . (is_file(__DIR__ . "/assets/images/skills/$img.jpg") ? '.jpg' : '.svg'); ?>" alt="" loading="lazy" width="600" height="450"></div>
                                 <span><?php echo e($name); ?></span>
                             </div>
                         <?php endforeach; ?>
@@ -517,7 +483,7 @@ function partialStar($fill, $id) {
                                     <?php if ($links): ?>
                                         <ul class="member-links">
                                             <?php foreach ($links as $label => $url): ?>
-                                                <li><a href="<?php echo e($url); ?>" target="_blank" rel="noopener" aria-label="<?php echo e($name . ' on ' . $label); ?>"><?php echo e($label); ?></a></li>
+                                                <li><a href="<?php echo e($url); ?>"<?php if (preg_match('~^https?://~', $url)) echo ' target="_blank" rel="noopener"'; ?> aria-label="<?php echo e($label === 'Profile' ? $name . "'s profile" : $name . ' on ' . $label); ?>"><?php echo e($label); ?></a></li>
                                             <?php endforeach; ?>
                                         </ul>
                                     <?php endif; ?>
@@ -597,7 +563,7 @@ function partialStar($fill, $id) {
                 <a class="mail" href="mailto:<?php echo $contactEmail; ?>"><?php echo $contactEmail; ?></a>
                 <a class="btn btn-light" href="mailto:<?php echo $contactEmail; ?>">Start a project <?php echo $arrow; ?></a>
                 <ul class="socials" aria-label="Find us online">
-                    <li><a href="<?php echo e($profiles['upwork_sachin']); ?>" target="_blank" rel="noopener">Upwork</a></li>
+                    <li><a href="<?php echo e($profiles['upwork_agency']); ?>" target="_blank" rel="noopener">Upwork</a></li>
                     <li><a href="<?php echo e($profiles['academy']); ?>" target="_blank" rel="noopener">Unify Academy</a></li>
                     <li><a href="<?php echo e($profiles['github']); ?>" target="_blank" rel="noopener">GitHub</a></li>
                     <li><a href="<?php echo e($profiles['stackoverflow']); ?>" target="_blank" rel="noopener">Stack Overflow</a></li>
@@ -654,6 +620,11 @@ function partialStar($fill, $id) {
         toggle.addEventListener('click', function () { setNav(!document.body.classList.contains('nav-open')); });
         document.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
         document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') setNav(false); });
+        // A click or tap outside the open menu (and outside its toggle) closes it.
+        var navLinks = document.getElementById('nav-links');
+        document.addEventListener('click', function (ev) {
+            if (document.body.classList.contains('nav-open') && !navLinks.contains(ev.target) && !toggle.contains(ev.target)) setNav(false);
+        });
 
         // Active nav link while scrolling
         var links = {};

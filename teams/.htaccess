@@ -1,0 +1,3 @@
+# The old static portfolio's work page was Rahul's work: send its old address to his profile.
+Redirect 301 /teams/sachin-kumar/work.html /teams/rahul-thapa/
+Redirect 301 /teams/sachin-kumar/index.html /teams/sachin-kumar/
